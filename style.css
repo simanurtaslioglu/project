@@ -71,7 +71,7 @@ header p {
   Swiper'a sabit yükseklik verilmez.
   Böylece uzun metinler kartın içinde kesilmez.
 */
-.swiper.myCardSwiper {
+.swiper-container.myCardSwiper {
     position: relative;
     width: min(90%, 430px);
     height: auto;
@@ -276,49 +276,3 @@ header p {
         scroll-behavior: auto;
     }
 }
-
-
-/* DİKEY SAYFA KAYDIRMA DÜZENLEMESİ */
-
-html {
-    width: 100%;
-    min-height: 100%;
-    overflow-x: hidden !important;
-    overflow-y: scroll !important;
-}
-
-body {
-    width: 100%;
-    height: auto !important;
-    min-height: 100vh;
-    margin: 0;
-    overflow: visible !important;
-    display: flex;
-    flex-direction: column;
-}
-
-header,
-footer {
-    flex-shrink: 0;
-}
-
-.card-slider-container {
-    flex: 0 0 auto !important;
-    width: 100%;
-    height: auto !important;
-    min-height: 0;
-    overflow: visible !important;
-}
-
-.swiper.myCardSwiper {
-    height: auto !important;
-    overflow: visible !important;
-}
-
-.swiper-slide,
-.newspaper-card {
-    height: auto !important;
-    min-height: 0;
-    overflow: visible !important;
-}
-
