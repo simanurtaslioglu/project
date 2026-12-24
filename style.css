@@ -1,23 +1,37 @@
+
+/* GENEL SAYFA AYARLARI */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    overflow-y: auto;
+}
+
 body {
     font-family: 'Times New Roman', serif;
     margin: 0;
     padding: 0;
     background-color: #f0f0f0;
     color: #333;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     min-height: 100vh;
     width: 100%;
+
     overflow-x: hidden;
     overflow-y: auto;
-    box-sizing: border-box;
 }
 
+/* HEADER */
 header {
     background-color: #c0392b;
     color: white;
-    padding: 20px 0;
+    padding: 20px 10px;
     width: 100%;
     text-align: center;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
@@ -30,45 +44,42 @@ header h1 {
     margin: 0;
 }
 
+/* KART SLIDER ALANI */
 .card-slider-container {
-    flex-grow: 1;
+    flex: 1 0 auto;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
     padding: 20px 0;
+    overflow: visible;
 }
 
-/* Swiper Kapsayıcısı */
-.card-slider-container {
-    flex-grow: 1; 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    
-    /* Dikey padding'i küçültüyoruz. Bu, dikey kaydırmanın ana nedeni olabilir. */
-    padding: 5px 0; 
-}
-
-/* Swiper Kapsayıcısı */
+/* SWIPER */
 .swiper-container {
+    width: 100%;
     height: auto;
     min-height: 500px;
     max-height: none;
+    overflow: visible;
 }
-/* Gazete Kartı Stili */
+
+/* GAZETE KARTI */
 .newspaper-card {
-    /* ... mevcut stiller ... */
     padding: 20px;
     box-sizing: border-box;
     text-align: left;
+
     display: flex;
     flex-direction: column;
-    
-    /* Bu kural, kartın içine sığmayan herhangi bir içeriği (resim dahil) kart sınırlarında tutmaya yardımcı olur. */
-    overflow: hidden; 
+
+    height: auto;
+    min-height: 450px;
+
+    overflow: visible;
 }
+
+/* KART BAŞLIĞI */
 .card-header {
     display: flex;
     justify-content: space-between;
@@ -83,6 +94,7 @@ header h1 {
     color: #2c3e50;
 }
 
+/* MANŞET */
 .card-headline {
     font-family: 'Playfair Display', serif;
     font-size: 2em;
@@ -99,34 +111,34 @@ header h1 {
     padding-bottom: 5px;
 }
 
+/* GÖRSEL */
 .card-image {
-    width: 100%; /* Resmin yatayda ait olduğu alanı tam kaplamasını sağlar */
-    height: auto; 
-    max-height: 300px; /* Kartın yüksekliğini sınırlıyoruz */
-    
-    display: block; 
-    
-    /* GÖRSELİN ALANA SIĞDIRILMASI VE KESİLME NOKTASI */
-    object-fit: cover; 
-    
-    /* YENİ KURAL: Resmin kesilme noktasını belirliyoruz. */
-    /* Resmin üst (top) kısmını odak noktası yapar. Eğer resim dikeyde kesiliyorsa, üst kısmı görünür kalır. */
-    object-position: top center; 
-    
-    /* ... Diğer stiller ... */
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+
+    display: block;
+    object-fit: contain;
+    object-position: center;
+
     margin-bottom: 15px;
     border: 1px solid #ccc;
     box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
+/* AÇIKLAMA */
 .card-excerpt {
     font-size: 1em;
     text-align: justify;
-    flex-grow: 1; /* İçeriğin kart yüksekliğini doldurmasını sağlar */
+    line-height: 1.6;
+
+    flex-grow: 0;
+    overflow: visible;
 }
 
-/* Swiper Navigasyon Stilleri */
-.swiper-button-next, .swiper-button-prev {
+/* SWIPER NAVİGASYON */
+.swiper-button-next,
+.swiper-button-prev {
     color: #c0392b !important;
     transform: scale(0.8);
 }
@@ -135,33 +147,67 @@ header h1 {
     background-color: #c0392b !important;
 }
 
+/* FOOTER */
 footer {
-    padding: 5px;
+    padding: 10px;
     background-color: #333;
     color: #ddd;
     width: 100%;
     text-align: center;
     flex-shrink: 0;
+    margin-top: 15px;
 }
 
-/* ======================================================= */
-/* 7. MOBİL UYUM (500px altı ekranlar) */
-/* ======================================================= */
+/* MOBİL UYUMLULUK */
 @media (max-width: 500px) {
-    .swiper-container {
-        /* Mobil görünümde yüksekliği view port'a göre ayarlıyoruz. 
-           (Header/Footer için 10vh çıkarıldı) */
-        height: 85vh; 
-        max-height: none; 
+
+    header {
+        padding: 15px 10px;
     }
+
+    header h1 {
+        font-size: 1.7em;
+    }
+
+    .card-slider-container {
+        padding: 10px 0;
+        align-items: flex-start;
+    }
+
+    .swiper-container {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .newspaper-card {
+        padding: 15px;
+        min-height: 0;
+        height: auto;
+    }
+
     .card-headline {
         font-size: 1.6em;
     }
-    .card-slider-container {
-        padding: 5px 0;
+
+    .card-image {
+        max-height: 250px;
+        object-fit: contain;
+    }
+
+    .card-excerpt {
+        font-size: 0.95em;
+        line-height: 1.5;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        transform: scale(0.6);
     }
 }
-/* Swiper'ın "This is the last slide" gibi mesajlarını gizle */
+
+/* SWIPER BİLDİRİMİNİ GİZLE */
 .swiper-notification {
     display: none !important;
     visibility: hidden !important;
