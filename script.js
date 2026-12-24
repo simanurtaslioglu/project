@@ -207,11 +207,17 @@ ataturkTimelineData.forEach(item => {
 // =======================================================
 
 // Kartlar HTML'e eklendikten sonra Swiper başlatılmalıdır.
+
 var swiper = new Swiper(".myCardSwiper", {
-    effect: "coverflow", 
+    effect: "coverflow",
     grabCursor: true,
     centeredSlides: true,
-    slidesPerView: "auto", 
+    slidesPerView: "auto",
+
+    autoHeight: true,
+    observer: true,
+    observeParents: true,
+
     coverflowEffect: {
         rotate: 50,
         stretch: 0,
@@ -219,18 +225,20 @@ var swiper = new Swiper(".myCardSwiper", {
         modifier: 1,
         slideShadows: true,
     },
-    
+
     pagination: {
         el: ".swiper-pagination",
         clickable: true,
     },
+
     navigation: {
         nextEl: ".swiper-button-next",
         prevEl: ".swiper-button-prev",
     },
-    loop: false,
 
+    loop: false,
 });
+
 
 
 
