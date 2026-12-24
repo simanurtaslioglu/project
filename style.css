@@ -1,0 +1,280 @@
+/* ==============================
+   GENEL SAYFA AYARLARI
+   ============================== */
+* {
+    box-sizing: border-box;
+}
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: visible;
+}
+/* ==============================
+   HEADER
+   ============================== */
+header {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 20px 12px;
+    text-align: center;
+    color: #fff;
+    background: #c0392b;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    margin: 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.65rem, 4vw, 2.5rem);
+    line-height: 1.2;
+}
+
+header p {
+    margin: 10px 0 0;
+    font-size: 1rem;
+}
+
+/* ==============================
+   SLIDER ALANI
+   ============================== */
+.card-slider-container {
+    flex: 1 0 auto;
+    width: 100%;
+    min-height: 0;
+    padding: 35px 0 45px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: visible;
+}
+
+.swiper.myCardSwiper {
+    position: relative;
+    width: min(90%, 430px);
+    height: auto;
+    min-height: 0;
+    margin: 0 auto;
+    padding-bottom: 42px;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+}
+/*
+  Swiper'a sabit yükseklik verilmez.
+  Böylece uzun metinler kartın içinde kesilmez.
+*/
+.swiper.myCardSwiper {
+    position: relative;
+    width: min(90%, 430px);
+    height: auto;
+    min-height: 0;
+    margin: 0 auto;
+    padding-bottom: 42px;
+    overflow: hidden;       /* yandaki kartlar görünmesin */
+    touch-action: pan-y;    /* parmakla yukarı-aşağı kaydırma */
+}
+.swiper-wrapper {
+    align-items: flex-start;
+}
+
+.swiper-slide {
+    width: 100%;
+    height: auto;
+    align-self: flex-start;
+}
+
+/* ==============================
+   GAZETE KARTI
+   ============================== */
+.newspaper-card {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #d4d4d4;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.13);
+    overflow: visible;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 7px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.78rem;
+}
+
+.card-header .date {
+    flex-shrink: 0;
+}
+
+.card-header .source {
+    color: #2c3e50;
+    font-weight: bold;
+    text-align: right;
+}
+
+.card-headline {
+    margin: 0 0 15px;
+    color: #c0392b;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.85rem;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 320px;
+    margin: 0 0 15px;
+    object-fit: contain;
+    object-position: center;
+    background: #f7f7f7;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-excerpt {
+    display: block;
+    height: auto;
+    margin: 0;
+    color: #333;
+    font-size: 1rem;
+    line-height: 1.65;
+    text-align: justify;
+    overflow-wrap: break-word;
+}
+
+/* Görsel bulunamazsa kullanıcıya boş alan yerine bilgi gösterilir. */
+.image-error {
+    min-height: 100px;
+    display: grid;
+    place-items: center;
+    padding: 15px;
+    margin-bottom: 15px;
+    color: #777;
+    background: #f5f5f5;
+    border: 1px dashed #aaa;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ==============================
+   SWIPER KONTROLLERİ
+   ============================== */
+.swiper-button-next,
+.swiper-button-prev {
+    color: #c0392b;
+    transform: scale(0.78);
+}
+
+.swiper-button-next::after,
+.swiper-button-prev::after {
+    font-weight: bold;
+}
+
+.swiper-pagination {
+    position: absolute;
+    bottom: 8px !important;
+    left: 0;
+    width: 100%;
+}
+
+.swiper-pagination-bullet-active {
+    background: #c0392b;
+}
+
+/* Ekran okuyucu bildirim alanı */
+.swiper-notification {
+    display: none !important;
+}
+
+/* ==============================
+   MOBİL UYUMLULUK
+   ============================== */
+@media (max-width: 600px) {
+    header {
+        padding: 16px 12px;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    .card-slider-container {
+        padding: 22px 0 35px;
+    }
+
+    .swiper.myCardSwiper {
+        width: 86%;
+        padding-bottom: 42px;
+    }
+
+    .newspaper-card {
+        padding: 16px;
+    }
+
+    .card-headline {
+        font-size: 1.55rem;
+    }
+
+    .card-image {
+        max-height: 260px;
+    }
+
+    .card-excerpt {
+        font-size: 0.96rem;
+        line-height: 1.55;
+    }
+
+    .swiper-button-next,
+    .swiper-button-prev {
+        transform: scale(0.62);
+    }
+}
+
+@media (max-width: 360px) {
+    .swiper.myCardSwiper {
+        width: 88%;
+    }
+
+    .newspaper-card {
+        padding: 13px;
+    }
+
+    .card-headline {
+        font-size: 1.35rem;
+    }
+
+    .card-header {
+        font-size: 0.7rem;
+    }
+}
+
+/* Hareket azaltma tercihi olan kullanıcılar için */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
