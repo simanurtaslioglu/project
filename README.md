@@ -14,6 +14,14 @@ Her kartta ilgili olayın yılı, başlığı, kısa açıklaması, gazete kayna
 
 Kullanıcılar kartlar arasında kaydırma yaparak tarihî gelişmeleri kronolojik sırayla inceleyebilir.
 
+## 📸 Projeden Görüntüler
+
+Projenin ana ekranında Atatürk'ün hayatındaki
+önemli olaylar dijital gazete manşetleri
+şeklinde sunulmaktadır.
+
+![Proje Ana Ekranı](proje-ekrani.png)
+
 ## ✨ Özellikler
 
 - Atatürk'ün hayatındaki önemli olayların kronolojik sunumu
