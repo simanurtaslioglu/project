@@ -1,43 +1,52 @@
-/* ==============================
+
+/* ==========================================
    GENEL SAYFA AYARLARI
-   ============================== */
+   ========================================== */
+
 * {
     box-sizing: border-box;
 }
 
 html {
-    min-height: 100%;
     width: 100%;
+    min-height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
     scroll-behavior: smooth;
 }
 
 body {
-    min-height: 100vh;
     width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
     margin: 0;
     padding: 0;
+
     display: flex;
     flex-direction: column;
     align-items: stretch;
+
     overflow-x: hidden;
-    overflow-y: auto;
+    overflow-y: visible;
+
     background: #f0f0f0;
     color: #333;
     font-family: "Times New Roman", serif;
 }
 
-/* ==============================
+/* ==========================================
    HEADER
-   ============================== */
+   ========================================== */
+
 header {
     flex: 0 0 auto;
     width: 100%;
     padding: 20px 12px;
+
     text-align: center;
     color: #fff;
     background: #c0392b;
+
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
@@ -46,6 +55,7 @@ header h1 {
     font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(1.65rem, 4vw, 2.5rem);
     line-height: 1.2;
+    overflow-wrap: break-word;
 }
 
 header p {
@@ -53,31 +63,33 @@ header p {
     font-size: 1rem;
 }
 
-/* ==============================
+/* ==========================================
    SLIDER ALANI
-   ============================== */
+   ========================================== */
+
 .card-slider-container {
-    flex: 1 0 auto;
+    flex: 0 0 auto;
     width: 100%;
     min-height: 0;
     padding: 35px 0 45px;
+
     display: flex;
     justify-content: center;
     align-items: flex-start;
+
     overflow: visible;
 }
 
-/*
-  Swiper'a sabit yükseklik verilmez.
-  Böylece uzun metinler kartın içinde kesilmez.
-*/
 .swiper.myCardSwiper {
     position: relative;
+
     width: min(90%, 430px);
     height: auto;
     min-height: 0;
+
     margin: 0 auto;
-    padding-bottom: 42px;
+    padding-bottom: 45px;
+
     overflow: visible;
     touch-action: pan-y;
 }
@@ -90,22 +102,32 @@ header p {
     width: 100%;
     height: auto;
     align-self: flex-start;
+
+    display: flex;
+    align-items: stretch;
 }
 
-/* ==============================
+/* ==========================================
    GAZETE KARTI
-   ============================== */
+   ========================================== */
+
 .newspaper-card {
     width: 100%;
     height: auto;
     min-height: 0;
+
     padding: 22px;
+
     display: flex;
     flex-direction: column;
+
     text-align: left;
+
     background: #fff;
     border: 1px solid #d4d4d4;
+
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.13);
+
     overflow: visible;
 }
 
@@ -113,10 +135,14 @@ header p {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
+
     gap: 10px;
+
     padding-bottom: 7px;
     margin-bottom: 15px;
+
     border-bottom: 1px solid #ddd;
+
     font-size: 0.78rem;
 }
 
@@ -128,59 +154,77 @@ header p {
     color: #2c3e50;
     font-weight: bold;
     text-align: right;
+    overflow-wrap: anywhere;
 }
 
 .card-headline {
     margin: 0 0 15px;
+
     color: #c0392b;
+
     font-family: "Playfair Display", Georgia, serif;
     font-size: 1.85rem;
     line-height: 1.2;
+
     text-align: center;
     overflow-wrap: anywhere;
 }
 
 .card-image {
     display: block;
+
     width: 100%;
     height: auto;
     max-height: 320px;
+
     margin: 0 0 15px;
+
     object-fit: contain;
     object-position: center;
+
     background: #f7f7f7;
     border: 1px solid #ccc;
+
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .card-excerpt {
     display: block;
+
     height: auto;
     margin: 0;
+
     color: #333;
     font-size: 1rem;
     line-height: 1.65;
+
     text-align: justify;
-    overflow-wrap: break-word;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
 }
 
-/* Görsel bulunamazsa kullanıcıya boş alan yerine bilgi gösterilir. */
 .image-error {
     min-height: 100px;
+
     display: grid;
     place-items: center;
+
     padding: 15px;
     margin-bottom: 15px;
+
     color: #777;
     background: #f5f5f5;
     border: 1px dashed #aaa;
+
     text-align: center;
     font-size: 0.9rem;
 }
 
-/* ==============================
+/* ==========================================
    SWIPER KONTROLLERİ
-   ============================== */
+   ========================================== */
+
 .swiper-button-next,
 .swiper-button-prev {
     color: #c0392b;
@@ -196,6 +240,7 @@ header p {
     position: absolute;
     bottom: 8px !important;
     left: 0;
+
     width: 100%;
 }
 
@@ -203,17 +248,45 @@ header p {
     background: #c0392b;
 }
 
-/* Ekran okuyucu bildirim alanı */
 .swiper-notification {
     display: none !important;
 }
 
-/* ==============================
-   MOBİL UYUMLULUK
-   ============================== */
+/* ==========================================
+   TABLET VE MOBİL UYUMLULUK
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .card-slider-container {
+        padding: 25px 0 35px;
+    }
+
+    .swiper.myCardSwiper {
+        width: 88%;
+    }
+
+    .newspaper-card {
+        padding: 18px;
+    }
+
+    .card-headline {
+        font-size: 1.65rem;
+    }
+
+    .card-image {
+        max-height: 280px;
+    }
+}
+
 @media (max-width: 600px) {
+
     header {
         padding: 16px 12px;
+    }
+
+    header h1 {
+        font-size: 1.7rem;
     }
 
     header p {
@@ -225,8 +298,8 @@ header p {
     }
 
     .swiper.myCardSwiper {
-        width: 86%;
-        padding-bottom: 42px;
+        width: 90%;
+        padding-bottom: 45px;
     }
 
     .newspaper-card {
@@ -253,8 +326,9 @@ header p {
 }
 
 @media (max-width: 360px) {
+
     .swiper.myCardSwiper {
-        width: 88%;
+        width: 92%;
     }
 
     .newspaper-card {
@@ -268,11 +342,20 @@ header p {
     .card-header {
         font-size: 0.7rem;
     }
+
+    .card-excerpt {
+        font-size: 0.92rem;
+    }
 }
 
-/* Hareket azaltma tercihi olan kullanıcılar için */
+/* ==========================================
+   HAREKET AZALTMA TERCİHİ
+   ========================================== */
+
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }
 }
+
