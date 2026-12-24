@@ -86,4 +86,6 @@ GitHub: [@simanurtaslioglu](https://github.com/simanurtaslioglu)
 
 ---
 
+**S|Code**
+
 🇹🇷 *10 Kasım Anısına Saygıyla.*
