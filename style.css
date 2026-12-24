@@ -276,3 +276,42 @@ header p {
         scroll-behavior: auto;
     }
 }
+
+/* SADECE DİKEY SCROLL DÜZELTMESİ */
+
+html {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+body {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+}
+
+.card-slider-container {
+    height: auto !important;
+    min-height: 0 !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+}
+
+.swiper.myCardSwiper {
+    height: auto !important;
+    overflow: visible !important;
+}
+
+.swiper-wrapper {
+    height: auto !important;
+}
+
+.swiper-slide,
+.newspaper-card {
+    height: auto !important;
+    overflow: visible !important;
+}
+
