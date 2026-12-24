@@ -4,12 +4,10 @@
 * {
     box-sizing: border-box;
 }
-
 html {
-    min-height: 100%;
     width: 100%;
     overflow-x: hidden;
-    overflow-y: auto;
+    overflow-y: scroll;
     scroll-behavior: smooth;
 }
 
@@ -21,8 +19,6 @@ body {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    overflow-x: hidden;
-    overflow-y: auto;
     background: #f0f0f0;
     color: #333;
     font-family: "Times New Roman", serif;
@@ -64,24 +60,23 @@ header p {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    overflow: visible;
+    overflow: clip;
 }
 
 /*
   Swiper'a sabit yükseklik verilmez.
   Böylece uzun metinler kartın içinde kesilmez.
 */
-.swiper-container.myCardSwiper {
+.swiper.myCardSwiper {
     position: relative;
     width: min(90%, 430px);
     height: auto;
     min-height: 0;
     margin: 0 auto;
     padding-bottom: 42px;
-    overflow: visible;
-    touch-action: pan-y;
+    overflow: hidden;       /* yandaki kartlar görünmesin */
+    touch-action: pan-y;    /* parmakla yukarı-aşağı kaydırma */
 }
-
 .swiper-wrapper {
     align-items: flex-start;
 }
@@ -276,3 +271,4 @@ header p {
         scroll-behavior: auto;
     }
 }
+
